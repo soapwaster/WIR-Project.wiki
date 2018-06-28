@@ -63,3 +63,6 @@ Returns the *noun version* for a given term.
 
 <a name="wir" href="#wiki-wir">#</a> <b>top_relevant_docs_for_query_from_cosine</b>([<i>tf,qtf,filename</i>])
 Saves into a `filename.csv` file the top 100 documents returned by the cosine similarity for each query<br>Takes the `tf-idf matrices` for both the documents and the queries; a filename.
+
+<a name="wir" href="#wiki-wir">#</a> <b>all_term_sim</b>([<i>sim,sim_name</i>])
+Given a similarity function pointer and its name, creates a file containing the `pearson coefficient` for each `term-term` dataset containing the golden standard
