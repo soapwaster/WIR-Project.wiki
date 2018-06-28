@@ -21,8 +21,8 @@ term1;term2;std
 ...
 term1;term2;std
 ```
-<a name="wir" href="#wiki-wir">#</a> <b>tf_idf</b>([<i>docs, q_docs</i>])<br/>
-Takes as parameters an array of documents and array of queries, gotten from the `load_documents` function.<br><br>It returns two tf-idf matrices, one for the documents, and one for the queries. <br>Each matrix is sparse and has on the rows, the ***doc_ids*** and on the columns all the ***terms***. <br>The tfs are weighted only with the idfs of the documents, without counting the ones from the queries.<br>Every row has all the terms (both the ones from the documents and the ones from the queries), in order to compute the cosine similarity
+<a name="wiki-tfidf" href="#wiki-tfidf">#</a> <b>tf_idf</b>([<i>docs, q_docs</i>])<br/>
+Takes as parameters an array of documents and array of queries, gotten from the `load_documents` function.<br><br>It two tf-idf matrices, one for the documents, and one for the queries. <br>Each matrix is sparse and has on the rows, the ***doc_ids*** and on the columns all the ***terms***. <br>The tfs are weighted only with the idfs of the documents, without counting the ones from the queries.<br>Every row has all the terms (both the ones from the documents and the ones from the queries), in order to compute the cosine similarity
 
 <a name="wir" href="#wiki-wir">#</a> <b>load_all_relevant_docs</b>([<i>file</i>])<br/>Returns a list of all the relevant docs, for every query.<br> The pattern is always:
 The pattern is this one:
@@ -31,3 +31,14 @@ query_id
 doc_id_1 doc_id_2 ... doc_id_m
 / 
 ```
+<a name="wir" href="#wiki-wir">#</a> <b>save_sparse</b>([<i>sp_m,name</i>])
+Takes as input a sparse matrix and saves it into a `name.npz` file called 
+
+<a name="wir" href="#wiki-wir">#</a> <b>load_sparse</b>([<i>name</i>])
+Takes as input a  `name.npz` file containing a sparse matrix, and loads it into one.
+
+<a name="wir" href="#wiki-wir">#</a> <b>save_terms</b>([<i>file_name, term_array</i>])
+Saves all the terms in the `term_array` returned by the <a name="wir" href="#wiki-tfidf">tfidf</a> function into a `file_name.txt`
+
+<a name="wir" href="#wiki-wir">#</a> <b>load_terms</b>([<i>file_name,</i>])
+Loads from `file_name.txt` the term array
