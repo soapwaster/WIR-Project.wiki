@@ -1,4 +1,5 @@
 
+
 # WIR Project
 This project implements a new similarity, that takes into consideration the semantics of the various terms.
 
@@ -40,5 +41,25 @@ Takes as input a  `name.npz` file containing a sparse matrix, and loads it into 
 <a name="wir" href="#wiki-wir">#</a> <b>save_terms</b>([<i>file_name, term_array</i>])<br>
 Saves all the terms in the `term_array` returned by the <a name="wir" href="#wiki-tfidf">tfidf</a> function into a `file_name.txt`
 
-<a name="wir" href="#wiki-wir">#</a> <b>load_terms</b>([<i>file_name,</i>])<br>
+<a name="wir" href="#wiki-wir">#</a> <b>load_terms</b>([<i>file_name</i>])<br>
 Loads from `file_name.txt` the term array
+
+## wordnet_utilities.py
+
+<a name="wir" href="#wiki-wir">#</a> <b>gvsm_similarity_complete_slow</b>([<i>doc, query, term, similarity</i>])<br>Computes the <document,query> similarity function described in the paper this project takes inspiration by. It is not reccomended to use, since it has complexity O(terms^2) in any case.<br>
+Takes a `tf-idf vector` for the document and for the query, a `term vector` like the one returned by the `load_terms` function, and a similarity function that works with **wordnet synsets**
+
+<a name="wir" href="#wiki-wir">#</a> <b>gvsm_approx_similarity</b>([<i>doc, query, term, similarity</i>])<br>
+Computes a new <document,query> similarity function, that is more efficient than the one presented by the paper, but that approximates the real similarity value...however it works consistently and doesn't change the value too much.
+
+<a name="wir" href="#wiki-wir">#</a> <b>compute_cosine_similarity</b>([<i>tfidfdocs, tfidfqueries</i>])<br>Computes the cosine similarity matrix given two `tf-idf matrices`. <br> On the rows the documents, on the columns the queries.
+
+<a name="wir" href="#wiki-wir">#</a> <b> lowest_common_hypernym </b>([<i>term1, term2</i>])<br> Computes the lowest common hypernym, for each pair of ***synsets*** of the terms.<br>Returns the `lch synset`,  its depth in the wordnet tree, `term1` and `term2` synsets. It's the pair of synsets that return the lowest common hypernym.
+
+<a name="wir" href="#wiki-wir">#</a> <b>custom_similarity</b>([<i>term1, term2</i>])<br>Implements our custom similarity.<br>Takes two string representing the terms, and returns their similarity
+
+<a name="wir" href="#wiki-wir">#</a> <b>nounify</b>([<i>term</i>])
+Returns the *noun version* for a given term.
+
+<a name="wir" href="#wiki-wir">#</a> <b>top_relevant_docs_for_query_from_cosine</b>([<i>tf,qtf,filename</i>])
+Saves into a `filename.csv` file the top 100 documents returned by the cosine similarity for each query<br>Takes the `tf-idf matrices` for both the documents and the queries; a filename.
