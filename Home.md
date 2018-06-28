@@ -31,14 +31,14 @@ query_id
 doc_id_1 doc_id_2 ... doc_id_m
 / 
 ```
-<a name="wir" href="#wiki-wir">#</a> <b>save_sparse</b>([<i>sp_m,name</i>])
+<a name="wir" href="#wiki-wir">#</a> <b>save_sparse</b>([<i>sp_m,name</i>])<br>
 Takes as input a sparse matrix and saves it into a `name.npz` file called 
 
-<a name="wir" href="#wiki-wir">#</a> <b>load_sparse</b>([<i>name</i>])
+<a name="wir" href="#wiki-wir">#</a> <b>load_sparse</b>([<i>name</i>])<br>
 Takes as input a  `name.npz` file containing a sparse matrix, and loads it into one.
 
-<a name="wir" href="#wiki-wir">#</a> <b>save_terms</b>([<i>file_name, term_array</i>])
+<a name="wir" href="#wiki-wir">#</a> <b>save_terms</b>([<i>file_name, term_array</i>])<br>
 Saves all the terms in the `term_array` returned by the <a name="wir" href="#wiki-tfidf">tfidf</a> function into a `file_name.txt`
 
-<a name="wir" href="#wiki-wir">#</a> <b>load_terms</b>([<i>file_name,</i>])
+<a name="wir" href="#wiki-wir">#</a> <b>load_terms</b>([<i>file_name,</i>])<br>
 Loads from `file_name.txt` the term array
