@@ -39,7 +39,7 @@ Saves all the terms in the `term_array` returned by the <a name="wir" href="#wik
 <a name="wir" href="#wiki-wir">#</a> <b>load_terms</b>([<i>file_name</i>])<br>
 Loads from `file_name.txt` the term array
 
-## wordnet_utilities.py
+## similarity_utilities.py
 
 <a name="wir" href="#wiki-wir">#</a> <b>gvsm_similarity_complete_slow</b>([<i>doc, query, term, similarity</i>])<br>Computes the <document,query> similarity function described in the paper this project takes inspiration by. It is not reccomended to use, since it has complexity O(terms^2) in any case.<br>
 Takes a `tf-idf vector` for the document and for the query, a `term vector` like the one returned by the `load_terms` function, and a similarity function that works with **wordnet synsets**
