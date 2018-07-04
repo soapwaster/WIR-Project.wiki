@@ -1,6 +1,6 @@
 # API Reference
 To use these APIs you need to use the folder structure of the project.
-There are two main files `similarity_utilities.py` and `load_utilities.py`; the first implements all the functions needed to compute similarities, plots and tf-idf. The second one, has the goal to load all the necessary data to from file into lists.
+There are three main files `similarity_utilities.py`, `load_utilities.py` and `test_functions.py`; the first implements all the functions needed to compute similarities, plots and tf-idf. The second one, has the goal to load all the necessary data to from file into lists.
 ## load_utilities.py
 <a name="wir" href="#wiki-wir">#</a> <b>load_documents</b>([<i>filename</i>])<br/>
 Takes as a parameter a text file, that contains documents and return them wrapped into a ***list of strings***.<br/>The pattern is this one:
@@ -70,3 +70,11 @@ Returns the top 100 document of `list` that `sim` finds relevant ordered wrt to 
 Takes two list of docids and computes the intersection.<br>
 `query_top_100_from_sim` has the docids of the document relevant for the similarity function. `query_real_rel` are the real relevant docids for a query.<br>
 The returned intersection is `1` if the document from the top 100 is relevant, `-1` otherwise.
+
+## test_functions.py
+
+<a name="wir" href="#wiki-wir">#</a> <b>precision_recall</b>([<i>vals</i>])<br>
+Takes a list of `1 and -1` and return the ranked precision-recall.
+
+<a name="wir" href="#wiki-wir">#</a> <b>interpolated_precision_recall</b>([<i>list_of_qid</i>])<br>
+Given a list of query_ids, computes the precision recall for each of them, and returns a vector that is an average of those.
