@@ -53,7 +53,7 @@ Computes a new <document,query> similarity function, that is more efficient than
 
 <a name="wir" href="#wiki-wir">#</a> <b>custom_similarity</b>([<i>term1, term2</i>])<br>Implements our custom similarity.<br>Takes two string representing the terms, and returns their similarity
 
-<a name="wir" href="#wiki-wir">#</a> <b>nounify</b>([<i>term</i>])
+<a name="wir" href="#wiki-wir">#</a> <b>nounify</b>([<i>term</i>])<br>
 Returns the *noun version* for a given term.
 
 <a name="wir" href="#wiki-wir">#</a> <b>top_relevant_docs_for_query_from_cosine</b>([<i>tf,qtf,filename</i>])
@@ -61,3 +61,7 @@ Saves into a `filename.csv` file the top 100 documents returned by the cosine si
 
 <a name="wir" href="#wiki-wir">#</a> <b>all_term_sim</b>([<i>sim,sim_name</i>])
 Given a similarity function pointer and its name, creates a file containing the `pearson coefficient` for each `term-term` dataset containing the golden standard
+
+<a name="wir" href="#wiki-wir">#</a> <b>query_relevant_top_100</b>([<i>q,docs,terms,sim,list</i>])<br>
+Takes a tfidf matrix `docs`, a tfidf vector `q`, a list of terms, a similarity function and a `list` of documents to be compared with.
+Returns the top 100 document of `list` that `sim` finds relevant.
