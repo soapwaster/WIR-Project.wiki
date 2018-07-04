@@ -68,4 +68,4 @@ Returns the top 100 document of `list` that `sim` finds relevant ordered wrt to 
 
 <a name="wir" href="#wiki-wir">#</a> <b>query_intersection</b>([<i>query_top_100_from_sim, query_real_rel</i>])<br>
 Takes two list of docids and computes the intersection. `query_top_100_from_sim` has the docids of the document relevant for the similarity function. `query_real_rel` are the real relevant docids for a query.
-The returned 
+The returned intersection is `1` if the document from the top 100 is relevant, `-1` otherwise.
